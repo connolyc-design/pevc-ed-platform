@@ -64,7 +64,7 @@ Vercel moves a project between two accounts with no downtime, and keeps the
    create a token (expires in 1 day is fine).
 3. Create a transfer request (run in a terminal, with the token pasted in):
    ```sh
-   curl -X POST 'https://api.vercel.com/projects/pevc-ed-platform/transfer-request' \
+   curl -X POST 'https://api.vercel.com/projects/pevc-ed-platform/transfer-request?slug=connoly-chavez' \
      -H 'Authorization: Bearer <old account token>' \
      -H 'Content-Type: application/json' -d '{}'
    ```
