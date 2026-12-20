@@ -32,16 +32,13 @@ export function AssignmentForm({
         <Field label="Title" className="sm:col-span-2">
           <input name="title" required defaultValue={assignment?.title} className={inputClass} />
         </Field>
-        <Field label="Module">
+        <Field label="Module (optional)">
           <select
             name="module_id"
-            required
             defaultValue={assignment?.module_id ?? moduleId ?? ""}
             className={inputClass}
           >
-            <option value="" disabled>
-              Pick a module
-            </option>
+            <option value="">No module</option>
             {modules.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.title}

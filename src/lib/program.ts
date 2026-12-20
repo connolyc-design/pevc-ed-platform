@@ -12,7 +12,7 @@ export type Module = {
 
 export type Assignment = {
   id: string;
-  module_id: string;
+  module_id: string | null;
   title: string;
   instructions: string;
   due_at: string;

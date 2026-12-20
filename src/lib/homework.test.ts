@@ -108,10 +108,11 @@ describe("latestByUser and one", () => {
 });
 
 describe("files", () => {
-  it("accepts PDF, Excel and Word only", () => {
-    expect(isAllowedSubmission("MA2 homework.XLSX")).toBe(true);
+  it("accepts PDFs only", () => {
     expect(isAllowedSubmission("answers.pdf")).toBe(true);
-    expect(isAllowedSubmission("notes.docx")).toBe(true);
+    expect(isAllowedSubmission("Scan 2027-01-20.PDF")).toBe(true);
+    expect(isAllowedSubmission("MA2 homework.xlsx")).toBe(false);
+    expect(isAllowedSubmission("notes.docx")).toBe(false);
     expect(isAllowedSubmission("deck.pptx")).toBe(false);
     expect(isAllowedSubmission("noextension")).toBe(false);
   });

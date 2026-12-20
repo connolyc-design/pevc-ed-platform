@@ -27,14 +27,13 @@ export async function saveAssignment(_prev: FormState, form: FormData): Promise<
   const { rubric, errors } = parseRubric(text(form, "rubric"));
 
   if (!title) return { error: "Give the assignment a title." };
-  if (!moduleId) return { error: "Pick a module." };
   if (!dueAt) return { error: "Set a due date." };
   if (publishRaw && !publishAt) return { error: "The publish date isn’t a valid date." };
   if (errors.length) return { error: errors.join(" ") };
 
   const row: Record<string, unknown> = {
     title,
-    module_id: moduleId,
+    module_id: moduleId || null,
     instructions: text(form, "instructions"),
     due_at: dueAt,
     publish_at: publishAt,
@@ -83,7 +82,7 @@ export async function submitHomework(_prev: FormState, form: FormData): Promise<
   const path = text(form, "file_path");
   const fileName = text(form, "file_name");
   if (!path) return { error: "Choose a file to submit." };
-  if (!isAllowedSubmission(fileName)) return { error: "Upload a PDF, Excel or Word file." };
+  if (!isAllowedSubmission(fileName)) return { error: "Upload your homework as a PDF." };
 
   const supabase = await createClient();
   const { data, error } = await supabase

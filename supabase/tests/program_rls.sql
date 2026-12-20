@@ -33,6 +33,7 @@ end $$;
 -- Fixtures, written as the database owner. Start from drafts with no
 -- resources, whatever the dev seed added.
 delete from public.resources;
+delete from public.assignments;
 update public.modules set publish_at = null;
 update public.modules set publish_at = now() - interval '1 day' where slug = 'accounting';
 update public.modules set publish_at = now() + interval '7 days' where slug = 'dcf';
@@ -54,7 +55,10 @@ insert into public.assignments (id, module_id, title, due_at, publish_at, rubric
    now() + interval '14 days', null, '[]', null, null),
   -- In a module that is not published yet.
   ('b0000000-0000-0000-0000-000000000004', (select id from public.modules where slug = 'dcf'), 'DCF homework',
-   now() + interval '14 days', now() - interval '1 day', '[]', null, null);
+   now() + interval '14 days', now() - interval '1 day', '[]', null, null),
+  -- Standalone (no module), published, key unlocked.
+  ('b0000000-0000-0000-0000-000000000005', null, 'Homework 1',
+   now() - interval '1 hour', now() - interval '1 day', '[]', 'assignments/hw1/student.pdf', 'assignments/hw1/key.pdf');
 
 set local role authenticated;
 
@@ -71,7 +75,9 @@ select pg_temp.expect(public.claim_profile() = 'member', 'avery claims member pr
 select pg_temp.expect((select count(*) from public.modules) = 1, 'member sees only published modules');
 select pg_temp.expect((select array_agg(title order by title) from public.resources) = array['Accounting deck'],
   'member sees member resources in published modules only');
-select pg_temp.expect((select count(*) from public.assignments) = 2, 'member sees published assignments in published modules');
+select pg_temp.expect((select count(*) from public.assignments) = 3, 'member sees published assignments in published modules and standalone ones');
+select pg_temp.expect(public.answer_key_path('b0000000-0000-0000-0000-000000000005') = 'assignments/hw1/key.pdf', 'standalone homework key unlocks after the due date');
+select pg_temp.expect(public.can_read_material('assignments/hw1/student.pdf'), 'member can download a standalone homework file');
 select pg_temp.expect_error('select key_file from public.assignments', 'member cannot read the key_file column');
 select pg_temp.expect(public.answer_key_path('b0000000-0000-0000-0000-000000000001') is null, 'key stays locked before the due date');
 select pg_temp.expect(public.answer_key_path('b0000000-0000-0000-0000-000000000002') = 'assignments/past/key.pdf', 'key unlocks after the due date');

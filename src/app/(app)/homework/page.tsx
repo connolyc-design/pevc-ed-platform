@@ -102,7 +102,7 @@ export default async function HomeworkPage() {
                       {a.title}
                     </Link>
                   </td>
-                  <td className="hidden px-5 py-3 sm:table-cell">{a.modules?.title}</td>
+                  <td className="hidden px-5 py-3 sm:table-cell">{a.modules?.title ?? "—"}</td>
                   <td className="whitespace-nowrap px-5 py-3">{formatDateTime(a.due_at)}</td>
                   <td className="px-5 py-3">{cell}</td>
                 </tr>

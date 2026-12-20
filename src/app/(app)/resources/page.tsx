@@ -43,7 +43,7 @@ export default async function LibraryPage({ searchParams }: PageProps<"/resource
 
   return (
     <div className="max-w-5xl">
-      <PageTitle eyebrow="Resources" title="Library" />
+      <PageTitle eyebrow="Library" title="Resources" />
 
       <form className="mb-6 grid gap-3 sm:grid-cols-[1fr_12rem_12rem_auto] sm:items-end" role="search">
         <label className="text-sm font-medium">

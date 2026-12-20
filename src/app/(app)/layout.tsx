@@ -29,11 +29,13 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
 
 async function SidebarForUser() {
   const profile = await requireProfile();
-  const links = [
+  const links: { href: string; label: string; locked?: boolean }[] = [
     { href: "/", label: "Dashboard" },
-    { href: "/modules", label: "Curriculum" },
     { href: "/homework", label: "Homework" },
-    { href: "/resources", label: "Library" },
+    { href: "/resources", label: "Resources" },
+    { href: "/attendance", label: "Attendance" },
+    // Locked for members until an admin unlocks the historical banks.
+    { href: "/historicals", label: "Historicals / bank-specific mocks", locked: profile.role === "member" },
   ];
   if (profile.role === "admin") links.push({ href: "/admin/roster", label: "Roster" });
 

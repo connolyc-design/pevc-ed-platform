@@ -89,8 +89,8 @@ const CONTENT_TYPES: Record<string, string> = {
   jpeg: "image/jpeg",
 };
 
-/** What members may upload as homework: PDF, Excel or Word. */
-export const SUBMISSION_ACCEPT = ".pdf,.xlsx,.xlsm,.xls,.docx,.doc";
+/** Homework is handwritten and scanned, so members upload a PDF. */
+export const SUBMISSION_ACCEPT = ".pdf";
 
 export function extensionOf(fileName: string): string {
   const m = /\.([a-z0-9]+)$/i.exec(fileName);

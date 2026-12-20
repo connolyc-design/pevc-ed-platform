@@ -103,6 +103,7 @@ The platform follows the look of the Michigan PEVC website: deep navy, white, an
 
 - **Login page:** full-screen Ross building photo under a `navy-900` overlay at about 80% opacity, the PEVC wordmark top left, “PEVC Education” in Playfair, one solid white “Sign in with Google” button. Same feel as the club homepage.
 - **App shell:** fixed `navy-900` sidebar with the wordmark, nav items in white Inter and a gold left bar on the active item; content area on `paper`.
+- **Navigation (Connoly, Dec 20):** Dashboard, Homework, Resources, Attendance, Historicals / bank-specific mocks (shown locked to members until unlocked), plus Roster for admins. There is no Curriculum tab; module pages stay reachable from links.
 - **Buttons:** square corners (2 px radius), like the club site. Primary = solid `navy-700`; secondary = 1 px outline; on navy backgrounds, solid white and white outline.
 - **Cards and tables:** white, 1 px `#E3E1DA` border, 4 px radius, no heavy shadows. Thin hairline rules separate sections, echoing the short divider lines on the PEVC homepage.
 - **Motion:** subtle only: 150 ms fades and hover states, no bouncing.
@@ -120,7 +121,7 @@ Phase 1 is the minimum for the first session; Phase 2 makes the site the main pl
 1. **Sign-in and roster.** Google sign-in limited to the roster; admin page to add, remove and re-role members; profile with name, class year and photo from Google.
 2. **Dashboard.** Members see this week’s session, homework due, their attendance % and missing work. Admins see a roster table: attendance %, homework submitted / graded, flags for anyone below 75% attendance or with 2+ missing assignments.
 3. **Curriculum.** Modules in order (Accounting, EV & Equity Value, Valuation, DCF, M&A, LBO, Restructuring, Behaviorals). Each module page has its deck, readings, notes, homework and linked practice questions. Admins can publish a module on a set date.
-4. **Homework.** Admin creates an assignment with instructions, attachments (student version), due date and rubric. Members upload a PDF, Excel or Word file; one resubmission allowed before the deadline. Graders score against the rubric and leave comments. The answer key unlocks for members after the due date.
+4. **Homework.** Admin creates an assignment with instructions, attachments (student version), due date and rubric. Members handwrite their homework and upload it as a PDF; one resubmission allowed before the deadline. Graders score against the rubric and leave comments. The answer key unlocks for members after the due date.
 5. **Attendance.** Each session has a check-in page shown on the projector: a QR code with a 6-character code that changes every 30 seconds. Members scan it or type the code while signed in. Admins can mark excused absences and fix records by hand.
 6. **Resource library.** Every file searchable and filterable by module and type (deck, guide, cheatsheet, answer key).
 
@@ -152,7 +153,7 @@ The database has 16 tables in three groups: people, program and question bank. E
 | `sessions` | cohort\_id, module\_id, title, starts\_at, location | One per meeting |
 | `attendance` | session\_id, user\_id, status, method, checked\_in\_at | status = present / excused / absent; method = qr / manual |
 | `checkin_codes` | session\_id, code, expires\_at | Rotating 30-second codes |
-| `assignments` | module\_id, title, instructions, due\_at, rubric (json), student\_file, key\_file | key\_file unlocks after due\_at |
+| `assignments` | module\_id (optional), title, instructions, due\_at, rubric (json), student\_file, key\_file | key\_file unlocks after due\_at; Homework 1–10 are created as standalone slots |
 | `submissions` | assignment\_id, user\_id, storage\_path, submitted\_at, version | Latest version is graded; version 1 or 2, accepted only before due\_at |
 | `grades` | submission\_id, grader\_id, score, rubric\_scores (json), comments | One per graded submission |
 | `questions` | prompt, answer, type, topic, subtopic, difficulty, quantitative, source, source\_ref, label, status | The question bank; see the content plan |

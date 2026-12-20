@@ -236,7 +236,7 @@ function MySubmission({
               <input type="hidden" name="assignment_id" value={assignment.id} />
               <Field
                 label={state.nextVersion > 1 ? "Resubmit (your one resubmission)" : "Upload your work"}
-                hint="PDF, Excel or Word. You can resubmit once before the due date; the latest version is graded."
+                hint="Scan or photograph your handwritten work into one PDF. You can resubmit once before the due date; the latest version is graded."
               >
                 <input
                   name="file"
