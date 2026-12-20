@@ -8,6 +8,7 @@
 | Supabase prod | project `pevc-ed-prod`, ref `ckaytyrvcomafnioohhm` (us-east-2) |
 | Google OAuth | Google Cloud project `pevc-ed-platform` in the umich.edu organization; consent screen is **Internal**, so only umich.edu accounts can sign in at all; one web client used by both Supabase projects |
 | Vercel | project `pevc-ed-platform`; production = https://pevc-ed-platform.vercel.app (prod Supabase); previews use dev Supabase |
+| Owners | all on Connoly's personal accounts as of Dec 20, 2026; moving to the PEVC Ed umich.edu account, see `docs/handover.md` |
 | Migrations applied | `20261220000001_people` on dev and prod (run in the SQL editor and recorded in `supabase_migrations.schema_migrations`, so `supabase db push` sees it as applied). `20261220000002_program` (curriculum, homework, storage buckets) is in PR 2 |
 
 

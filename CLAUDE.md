@@ -16,7 +16,7 @@ Dec 19, 2026 · Connoly Chavez
 - **Commands:** `npm run dev`, `npm run build`, `npm test` (Vitest unit tests), `npm run test:db` (SQL permission tests in `supabase/tests/`, run against a local database after `npx supabase start` or `npx supabase db reset`).
 - **Next.js 16:** request handling lives in `src/proxy.ts` (the old `middleware`), and Cache Components are on, so any component that reads the session sits behind a `<Suspense>` boundary. Read `node_modules/next/dist/docs/` before using an unfamiliar API.
 - **Components:** shared UI is in `src/components/ui.tsx`, written to the Design section. shadcn/ui can be added later; its registry was unreachable when the repo was set up.
-- **Setup and accounts:** see `docs/setup.md`.
+- **Setup and accounts:** see `docs/setup.md`. Moving the accounts to a new owner (and the yearly VP Ed handover): `docs/handover.md`.
 
 ## Overview
 
