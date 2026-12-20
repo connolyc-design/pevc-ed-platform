@@ -29,7 +29,12 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
 
 async function SidebarForUser() {
   const profile = await requireProfile();
-  const links = [{ href: "/", label: "Dashboard" }];
+  const links = [
+    { href: "/", label: "Dashboard" },
+    { href: "/modules", label: "Curriculum" },
+    { href: "/homework", label: "Homework" },
+    { href: "/resources", label: "Library" },
+  ];
   if (profile.role === "admin") links.push({ href: "/admin/roster", label: "Roster" });
 
   return (
