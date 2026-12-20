@@ -60,3 +60,52 @@ export function Wordmark({ onNavy = true }: { onNavy?: boolean }) {
     </span>
   );
 }
+
+export const inputClass =
+  "mt-1 block w-full rounded-btn border border-rule bg-white px-3 py-2 text-sm font-normal";
+
+export function Field({
+  label,
+  hint,
+  children,
+  className = "",
+}: {
+  label: string;
+  hint?: ReactNode;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <label className={`block text-sm font-medium ${className}`}>
+      {label}
+      {children}
+      {hint && <span className="mt-1 block text-xs font-normal text-ink/60">{hint}</span>}
+    </label>
+  );
+}
+
+type Tone = "neutral" | "gold" | "success" | "warning" | "danger" | "navy";
+
+const tones: Record<Tone, string> = {
+  neutral: "border-rule text-ink/70",
+  // Gold is never used for text on white (contrast); it marks the border only.
+  gold: "border-gold-500 bg-gold-500/15 text-ink",
+  success: "border-success/40 text-success",
+  warning: "border-warning/40 text-warning",
+  danger: "border-danger/40 text-danger",
+  navy: "border-navy-500/40 text-navy-700",
+};
+
+export function Badge({ tone = "neutral", children }: { tone?: Tone; children: ReactNode }) {
+  return (
+    <span
+      className={`inline-flex items-center whitespace-nowrap rounded-btn border px-2 py-0.5 text-xs font-medium ${tones[tone]}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+export function SectionTitle({ children }: { children: ReactNode }) {
+  return <h2 className="mb-3 font-serif text-xl font-semibold text-navy-700">{children}</h2>;
+}
